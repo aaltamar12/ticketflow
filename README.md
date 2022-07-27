@@ -1,19 +1,20 @@
-# Ticket System with Roles
+# Ticketflow
 
-Role-based ticket system: Admin, Agent, Customer. Pundit policies enforce access per role.
-
-## Roles
-- **Admin**: full access, can reassign, close, delete
-- **Agent**: can view assigned tickets, add comments, update status
-- **Customer**: can create tickets, view own tickets only
+Role-based IT ticket management system with Pundit policies.
 
 ## Stack
-- Ruby 3.2 / Rails 7
-- PostgreSQL
-- Pundit authorization
-- JWT authentication
+Ruby 3.1, Rails 7, PostgreSQL, Pundit, Sidekiq
 
 ## Setup
 ```bash
-bundle install && rails db:create db:migrate && rails s
+bundle install
+cp .env.example .env
+bin/rails db:create db:migrate db:seed
+bin/rails s
 ```
+
+## Roles
+`admin`, `agent`, `user`
+
+## Environment Variables
+See `.env.example`.
